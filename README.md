@@ -22,11 +22,21 @@ A simple Streamlit app template for you to modify!
 
 ## Picanha da Nove
 
-A static one-page site for a fictional churrascaria, built with the `frontend-design` and `ui-ux-pro-max` Claude Code skills installed in `.claude/skills/`.
+A static one-page site for Picanha da Nove, a churrascaria in Jundiai/SP, built with the `frontend-design` and `ui-ux-pro-max` Claude Code skills installed in `.claude/skills/`.
 
 Files: `index.html`, `css/style.css`, `js/main.js` — no build step, no dependencies beyond Google Fonts.
 
-**Before publishing:** the address, phone/WhatsApp number, hours, and menu prices in `index.html` are placeholders — replace them with the real business details.
+Address, phone, hours and menu prices are the real ones and live in `index.html`; update them there when they change.
+
+After editing `css/style.css` or `js/main.js`, run:
+
+```
+$ python3 scripts/bump-assets.py
+```
+
+It stamps the `?v=` on those links with a hash of their contents. Skipping it
+lets a browser pair new markup with a cached stylesheet, which shows up as a
+broken layout rather than an obvious cache problem.
 
 To preview locally:
 
