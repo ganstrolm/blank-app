@@ -28,6 +28,7 @@
 
   --radius: 4px;
   --wrap: 1180px;
+  --wrap-wide: 1440px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -65,7 +66,7 @@ small { color: var(--smoke); }
   top: 0;
   background: var(--ember);
   color: var(--on-ember);
-  padding: var(--space-1) var(--space-2);
+  padding: 12px var(--space-2);
   z-index: 100;
   font-weight: 600;
 }
@@ -76,10 +77,13 @@ small { color: var(--smoke); }
   margin: 0 auto;
   padding: 0 var(--space-3);
 }
+@media (min-width: 1600px) {
+  .wrap { max-width: var(--wrap-wide); }
+}
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: clamp(11px, 3vw, 13px);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--brass);
@@ -142,7 +146,7 @@ small { color: var(--smoke); }
   background: none;
   border: 1px solid rgba(212, 166, 86, 0.4);
   color: var(--cream-text);
-  padding: 10px;
+  padding: 13px 11px;
   border-radius: var(--radius);
   cursor: pointer;
 }
@@ -196,11 +200,15 @@ small { color: var(--smoke); }
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  min-height: 88vh;
+  min-height: min(88vh, 840px);
   display: flex;
   align-items: center;
-  padding: var(--space-6) 0;
+  padding: clamp(var(--space-5), 8vh, var(--space-6)) 0;
 }
+
+/* The wrap is a flex item here, so without width:100% it collapsed to its
+   content and drifted the copy into the middle of the plate. */
+.hero .wrap { width: 100%; }
 
 .hero-bg-video {
   position: absolute;
@@ -217,7 +225,7 @@ small { color: var(--smoke); }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(22, 16, 14, 0.82) 0%, rgba(22, 16, 14, 0.5) 42%, rgba(22, 16, 14, 0.12) 72%, transparent 100%),
+    linear-gradient(90deg, rgba(22, 16, 14, 0.88) 0%, rgba(22, 16, 14, 0.78) 30%, rgba(22, 16, 14, 0.55) 52%, rgba(22, 16, 14, 0.14) 78%, transparent 100%),
     linear-gradient(0deg, var(--ink) 0%, rgba(22, 16, 14, 0.05) 16%, transparent 40%);
 }
 
@@ -237,9 +245,10 @@ small { color: var(--smoke); }
   z-index: 2;
 }
 
-.hero-copy { max-width: 640px; }
+.hero-copy { max-width: min(640px, 46vw); }
+@media (max-width: 1023px) { .hero-copy { max-width: 640px; } }
 .hero-copy h1 { font-size: clamp(42px, 7vw, 76px); }
-.hero-lede { font-size: 18px; color: var(--smoke); max-width: 46ch; margin-top: var(--space-3); }
+.hero-lede { font-size: clamp(17px, 1.15vw, 20px); color: var(--smoke); max-width: 46ch; margin-top: var(--space-3); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 .ticket-foot { font-size: 11px; color: #5b4f43; text-align: center; justify-content: center; }
 
@@ -251,7 +260,14 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
 
 /* ---------- cortes / menu ---------- */
 .menu-list { display: flex; flex-direction: column; }
+.menu-group { break-inside: avoid; }
 .menu-group + .menu-group { margin-top: var(--space-5); }
+@media (min-width: 1000px) {
+  /* A single full-width column left ~1000px between a dish and its price.
+     Columns keep the vertical reading order while halving that distance. */
+  .menu-groups { columns: 2; column-gap: var(--space-6); }
+  .menu-groups .menu-group { margin-top: 0; padding-bottom: var(--space-5); }
+}
 .menu-group-title {
   font-family: var(--font-display);
   font-size: 21px;
@@ -273,7 +289,21 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
   padding: var(--space-2) 0;
   border-bottom: 1px solid rgba(245, 239, 228, 0.1);
 }
-.menu-name { font-family: var(--font-display); font-weight: 700; font-size: 19px; display: block; }
+.menu-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.menu-name::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 18px;
+  align-self: center;
+  border-bottom: 1px dotted rgba(212, 166, 86, 0.42);
+}
 .menu-desc { color: var(--smoke); font-size: 14px; display: block; margin-top: 2px; }
 .menu-price { font-family: var(--font-mono); font-weight: 600; color: var(--ember-2); font-size: 16px; white-space: nowrap; }
 
@@ -311,7 +341,9 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
 .map-link {
   display: block;
   width: fit-content;
-  margin-top: 6px;
+  /* padding, not just line height, so the phone link is a 44px tap target */
+  padding: 9px 0;
+  margin-top: -3px;
   color: var(--ember-2);
   border-bottom: 1px solid transparent;
   transition: border-color 200ms ease;
