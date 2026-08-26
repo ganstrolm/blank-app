@@ -1,14 +1,18 @@
 /* Picanha da Nove — tokens */
 :root {
-  --ink: #0b0908;
-  --ink-2: #171210;
-  --ember: #d91427;
-  --ember-2: #ff3b4e;
-  --brass: #f0b23c;
+  --ink: #16100e;
+  --ink-2: #1f1714;
+  /* Softened brick red. --ember is a button fill (dark enough for cream text),
+     --ember-2 is accent text on dark, so they can't share a value. */
+  --ember: #b4463a;
+  --ember-hover: #9d3a30;
+  --on-ember: #fdf6ec;
+  --ember-2: #d9705f;
+  --brass: #d4a656;
   --paper: #f2e8d5;
   --paper-2: #e9dcc0;
   --smoke: #a99c90;
-  --blood: #5c0a12;
+  --blood: #6e2018;
   --cream-text: #f5efe4;
 
   --font-display: 'Zilla Slab', Georgia, serif;
@@ -60,7 +64,7 @@ small { color: var(--smoke); }
   left: -999px;
   top: 0;
   background: var(--ember);
-  color: var(--ink);
+  color: var(--on-ember);
   padding: var(--space-1) var(--space-2);
   z-index: 100;
   font-weight: 600;
@@ -87,9 +91,9 @@ small { color: var(--smoke); }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(27, 21, 18, 0.88);
+  background: rgba(22, 16, 14, 0.88);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(199, 154, 75, 0.22);
+  border-bottom: 1px solid rgba(212, 166, 86, 0.22);
 }
 
 .header-row {
@@ -126,17 +130,17 @@ small { color: var(--smoke); }
   letter-spacing: 0.03em;
   text-transform: uppercase;
   background: var(--ember);
-  color: var(--ink);
+  color: var(--on-ember);
   padding: 10px 16px;
   border-radius: var(--radius);
   transition: background 200ms ease;
 }
-.nav-cta:hover { background: var(--ember-2); }
+.nav-cta:hover { background: var(--ember-hover); }
 
 .nav-toggle {
   display: inline-flex;
   background: none;
-  border: 1px solid rgba(199, 154, 75, 0.4);
+  border: 1px solid rgba(212, 166, 86, 0.4);
   color: var(--cream-text);
   padding: 10px;
   border-radius: var(--radius);
@@ -158,9 +162,9 @@ small { color: var(--smoke); }
   align-items: stretch;
   gap: 0;
   background: var(--ink-2);
-  border-bottom: 1px solid rgba(199, 154, 75, 0.22);
+  border-bottom: 1px solid rgba(212, 166, 86, 0.22);
 }
-.nav[data-open="true"] a { padding: var(--space-2) var(--space-3); border-top: 1px solid rgba(199, 154, 75, 0.12); }
+.nav[data-open="true"] a { padding: var(--space-2) var(--space-3); border-top: 1px solid rgba(212, 166, 86, 0.12); }
 .nav[data-open="true"] .nav-cta { margin: var(--space-2) var(--space-3); text-align: center; }
 
 /* ---------- buttons ---------- */
@@ -180,8 +184,8 @@ small { color: var(--smoke); }
   min-height: 44px;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--ember); color: var(--ink); }
-.btn-primary:hover { background: var(--ember-2); }
+.btn-primary { background: var(--ember); color: var(--on-ember); }
+.btn-primary:hover { background: var(--ember-hover); }
 .btn-ghost { background: transparent; color: var(--cream-text); border: 1px solid rgba(245, 239, 228, 0.35); }
 .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
 .btn-lg { padding: 16px 26px; font-size: 15px; }
@@ -213,14 +217,14 @@ small { color: var(--smoke); }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(11, 9, 8, 0.82) 0%, rgba(11, 9, 8, 0.5) 42%, rgba(11, 9, 8, 0.12) 72%, transparent 100%),
-    linear-gradient(0deg, var(--ink) 0%, rgba(11, 9, 8, 0.05) 16%, transparent 40%);
+    linear-gradient(90deg, rgba(22, 16, 14, 0.82) 0%, rgba(22, 16, 14, 0.5) 42%, rgba(22, 16, 14, 0.12) 72%, transparent 100%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(22, 16, 14, 0.05) 16%, transparent 40%);
 }
 
 @media (max-width: 767px) {
   .hero-bg-overlay {
     background:
-      linear-gradient(0deg, var(--ink) 0%, rgba(11, 9, 8, 0.45) 30%, rgba(11, 9, 8, 0.68) 70%, rgba(11, 9, 8, 0.78) 100%);
+      linear-gradient(0deg, var(--ink) 0%, rgba(22, 16, 14, 0.45) 30%, rgba(22, 16, 14, 0.68) 70%, rgba(22, 16, 14, 0.78) 100%);
   }
 }
 
@@ -240,7 +244,7 @@ small { color: var(--smoke); }
 .ticket-foot { font-size: 11px; color: #5b4f43; text-align: center; justify-content: center; }
 
 /* ---------- section shells ---------- */
-section { padding: var(--space-6) 0; border-top: 1px solid rgba(199, 154, 75, 0.14); }
+section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.14); }
 .section-head { max-width: 60ch; margin-bottom: var(--space-4); }
 .section-head h2 { font-size: clamp(28px, 4vw, 40px); }
 .section-lede { color: var(--smoke); margin-top: var(--space-2); }
@@ -273,7 +277,7 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(199, 154, 75, 0.
 }
 
 /* ---------- manifesto strip ---------- */
-.manifesto { background: var(--ink-2); border-top-color: rgba(199, 154, 75, 0.22); }
+.manifesto { background: var(--ink-2); border-top-color: rgba(212, 166, 86, 0.22); }
 .manifesto-text {
   font-family: var(--font-display);
   font-weight: 700;
@@ -309,7 +313,7 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(199, 154, 75, 0.
 }
 
 /* ---------- footer ---------- */
-.site-footer { border-top: 1px solid rgba(199, 154, 75, 0.22); padding: var(--space-4) 0; }
+.site-footer { border-top: 1px solid rgba(212, 166, 86, 0.22); padding: var(--space-4) 0; }
 .footer-row { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .footer-row .ticket-foot { color: var(--smoke); font-family: var(--font-mono); font-size: 12px; }
 
