@@ -101,18 +101,13 @@ small { color: var(--smoke); }
 }
 
 .brand { display: flex; align-items: center; gap: var(--space-1); }
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--ember);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 19px;
+.brand-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius);
+  object-fit: cover;
+  flex: none;
 }
 .brand-name {
   font-family: var(--font-display);
