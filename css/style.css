@@ -251,15 +251,28 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
 
 /* ---------- cortes / menu ---------- */
 .menu-list { display: flex; flex-direction: column; }
+.menu-group + .menu-group { margin-top: var(--space-5); }
+.menu-group-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--brass);
+}
+.menu-group-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--smoke);
+  margin-top: 4px;
+  margin-bottom: var(--space-2);
+}
 .menu-item {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-2) 0;
   border-bottom: 1px solid rgba(245, 239, 228, 0.1);
 }
-.menu-num { font-family: var(--font-mono); color: var(--brass); font-size: 13px; }
 .menu-name { font-family: var(--font-display); font-weight: 700; font-size: 19px; display: block; }
 .menu-desc { color: var(--smoke); font-size: 14px; display: block; margin-top: 2px; }
 .menu-price { font-family: var(--font-mono); font-weight: 600; color: var(--ember-2); font-size: 16px; white-space: nowrap; }
@@ -268,8 +281,7 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
 .comanda-grid { display: grid; gap: var(--space-4); }
 .steps { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
 .steps-item { border-left: 2px solid var(--ember); padding-left: var(--space-2); }
-.steps-num { font-family: var(--font-mono); color: var(--brass); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
-.steps-item h3 { font-size: 21px; margin-top: 6px; }
+.steps-item h3 { font-size: 21px; }
 .steps-item p { color: var(--smoke); margin-top: var(--space-1); }
 
 @media (min-width: 860px) {
@@ -296,6 +308,15 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(212, 166, 86, 0.
 .casa-facts dt { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); margin-bottom: 4px; }
 .casa-facts dd { color: var(--cream-text); }
 .casa-facts small { display: block; margin-top: 4px; }
+.map-link {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--ember-2);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+.map-link:hover { border-bottom-color: var(--ember-2); }
 
 @media (min-width: 860px) {
   .casa-grid { grid-template-columns: 1.3fr 1fr; }
