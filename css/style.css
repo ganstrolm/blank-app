@@ -190,11 +190,14 @@ small { color: var(--smoke); }
 
 /* ---------- hero ---------- */
 .hero {
-  padding: var(--space-6) 0 var(--space-5);
   position: relative;
   overflow: hidden;
   background-size: cover;
   background-position: center;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  padding: var(--space-6) 0;
 }
 
 .hero-bg-video {
@@ -204,7 +207,7 @@ small { color: var(--smoke); }
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  filter: saturate(0.9) brightness(0.45) contrast(1.08);
+  filter: saturate(1.05) brightness(0.78) contrast(1.05);
 }
 
 .hero-bg-overlay {
@@ -212,8 +215,15 @@ small { color: var(--smoke); }
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse at 30% 0%, rgba(217, 20, 39, 0.3), transparent 60%),
-    linear-gradient(180deg, rgba(11, 9, 8, 0.55) 0%, rgba(11, 9, 8, 0.82) 60%, var(--ink) 100%);
+    linear-gradient(90deg, rgba(11, 9, 8, 0.82) 0%, rgba(11, 9, 8, 0.5) 42%, rgba(11, 9, 8, 0.12) 72%, transparent 100%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(11, 9, 8, 0.05) 16%, transparent 40%);
+}
+
+@media (max-width: 767px) {
+  .hero-bg-overlay {
+    background:
+      linear-gradient(0deg, var(--ink) 0%, rgba(11, 9, 8, 0.45) 30%, rgba(11, 9, 8, 0.68) 70%, rgba(11, 9, 8, 0.78) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -221,57 +231,15 @@ small { color: var(--smoke); }
 }
 
 .hero-grid {
-  display: grid;
-  gap: var(--space-5);
-  align-items: center;
   position: relative;
   z-index: 2;
 }
 
+.hero-copy { max-width: 640px; }
 .hero-copy h1 { font-size: clamp(42px, 7vw, 76px); }
 .hero-lede { font-size: 18px; color: var(--smoke); max-width: 46ch; margin-top: var(--space-3); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-
-.hero-ticket { display: flex; justify-content: center; }
-.ticket {
-  background: var(--paper);
-  color: var(--ink);
-  width: 100%;
-  max-width: 320px;
-  padding: var(--space-3) var(--space-3) var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  transform: rotate(-2.5deg);
-  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
-  border-bottom: 6px dashed var(--ink);
-  position: relative;
-}
-.ticket-line { display: flex; justify-content: space-between; padding: 3px 0; opacity: 0; animation: printLine 400ms ease forwards; }
-.ticket-title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blood); font-weight: 700; }
-.ticket-num { font-weight: 700; }
-.ticket-item { font-size: 13px; }
-.ticket-total { font-weight: 700; border-top: 1px solid rgba(27, 21, 18, 0.25); margin-top: 4px; padding-top: 8px; }
 .ticket-foot { font-size: 11px; color: #5b4f43; text-align: center; justify-content: center; }
-.ticket-rule { color: rgba(27, 21, 18, 0.35); font-size: 12px; opacity: 0; animation: printLine 400ms ease forwards; }
-
-.ticket-line:nth-child(1) { animation-delay: 80ms; }
-.ticket-line:nth-child(2) { animation-delay: 220ms; }
-.ticket-line:nth-child(3) { animation-delay: 360ms; }
-.ticket-rule:nth-child(4) { animation-delay: 500ms; }
-.ticket-line:nth-child(5) { animation-delay: 620ms; }
-.ticket-line:nth-child(6) { animation-delay: 740ms; }
-.ticket-line:nth-child(7) { animation-delay: 860ms; }
-.ticket-rule:nth-child(8) { animation-delay: 980ms; }
-.ticket-line:nth-child(9) { animation-delay: 1100ms; }
-.ticket-line:nth-child(10) { animation-delay: 1220ms; }
-
-@keyframes printLine {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ticket-line, .ticket-rule { opacity: 1; animation: none; }
-}
 
 /* ---------- section shells ---------- */
 section { padding: var(--space-6) 0; border-top: 1px solid rgba(199, 154, 75, 0.14); }
@@ -356,9 +324,4 @@ section { padding: var(--space-6) 0; border-top: 1px solid rgba(199, 154, 75, 0.
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* ---------- layout grid breakpoints ---------- */
-@media (min-width: 860px) {
-  .hero-grid { grid-template-columns: 1.15fr 1fr; }
 }
